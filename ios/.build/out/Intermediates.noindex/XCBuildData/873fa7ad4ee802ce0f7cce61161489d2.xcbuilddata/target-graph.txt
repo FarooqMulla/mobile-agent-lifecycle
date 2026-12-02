@@ -1,0 +1,11 @@
+Target dependency graph (4 targets)
+Target 'AllIncludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'MobileAgentLifecycleTests-product' in project 'MobileAgentLifecycle'
+➜ Dependency on target 'MobileAgentLifecycleTests-product' in project 'MobileAgentLifecycle' via transitive dependency through 'MobileAgentLifecycleTests-test-runner'
+➜ Explicit dependency on target 'MobileAgentLifecycle-product' in project 'MobileAgentLifecycle'
+➜ Explicit dependency on target 'MobileAgentLifecycle' in project 'MobileAgentLifecycle'
+Target 'MobileAgentLifecycle-product' in project 'MobileAgentLifecycle'
+➜ Explicit dependency on target 'MobileAgentLifecycle' in project 'MobileAgentLifecycle'
+Target 'MobileAgentLifecycleTests-product' in project 'MobileAgentLifecycle'
+➜ Explicit dependency on target 'MobileAgentLifecycle' in project 'MobileAgentLifecycle'
+Target 'MobileAgentLifecycle' in project 'MobileAgentLifecycle' (no dependencies)
