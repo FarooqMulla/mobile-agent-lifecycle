@@ -1,4 +1,0 @@
-module MobileAgentLifecycle {
-header "MobileAgentLifecycle-Swift.h"
-export *
-}

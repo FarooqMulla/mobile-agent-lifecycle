@@ -1,7 +1,13 @@
 # Mobile Agent Lifecycle Primitives (`mobile-agent-lifecycle`)
 
+[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE) ![Swift 6](https://img.shields.io/badge/Swift-6-orange.svg) ![Kotlin 2.0](https://img.shields.io/badge/Kotlin-2.0-purple.svg) ![Platforms](https://img.shields.io/badge/platforms-iOS%20%7C%20Android-lightgrey.svg)
+
 > **OS-Native Background Survival & Live Progress Lifecycle SDK for iOS (Swift 6) & Android (Kotlin):**  
 > Maps multi-step AI agent loops onto **iOS (`UIApplication.beginBackgroundTask`, `BGContinuedProcessingTask`, `BGProcessingTask`, `ActivityKit` Live Activities, APNs Silent Push)** and **Android (`ForegroundService`, `WorkManager` Expedited Workers, Android 16 `LiveUpdates`, FCM High-Priority Push)** with standby-bucket quota governance and push coalescing.
+
+> **Status: reference implementation (v0.1.0).** The core logic is plain Swift (Foundation) and plain Kotlin (JVM) with unit tests. Platform integrations such as BGTaskScheduler, ActivityKit Live Activities, APNs, ForegroundService, WorkManager, FCM and Android 16 LiveUpdates are modeled as types and simulated in the tests; your app connects them to the real system APIs.
+>
+> **Free and open source:** released under the [MIT License](LICENSE), so you can use it in personal and commercial apps.
 
 ---
 
@@ -122,6 +128,8 @@ sequenceDiagram
 ```text
 mobile-agent-lifecycle/
 ├── README.md
+├── Package.swift                                    # Swift Package Manager manifest (sources live in ios/)
+├── .gitignore
 ├── validate.sh                                         # Runs both iOS & Android test suites
 ├── ios/
 │   ├── Package.swift                                   # Swift 6.0 Package (iOS 17+ / macOS 14+)
@@ -139,6 +147,39 @@ mobile-agent-lifecycle/
     │   └── BackgroundQuotaAndSurfaceRenderer.kt        # OS Standby Quota Governor, Push Coalescer, Live Banner Renderer
     └── src/test/kotlin/dev/mobileagents/lifecycle/
         └── MobileAgentLifecycleTest.kt                 # Kotlin unit test suite
+```
+
+---
+
+## Installation
+
+### iOS (Swift Package Manager)
+
+In Xcode, choose **File > Add Package Dependencies** and enter `https://github.com/FarooqMulla/mobile-agent-lifecycle.git`, or add it to `Package.swift`:
+
+```swift
+dependencies: [
+    .package(url: "https://github.com/FarooqMulla/mobile-agent-lifecycle.git", branch: "main")
+],
+targets: [
+    .target(name: "YourApp", dependencies: [
+        .product(name: "MobileAgentLifecycle", package: "mobile-agent-lifecycle")
+    ])
+]
+```
+
+### Android (Gradle)
+
+The Kotlin module is a plain JVM library, so any Android or Kotlin project can use it. Until it is published to a Maven repository, clone this repo next to your project and include it as a composite build:
+
+```kotlin
+// settings.gradle.kts
+includeBuild("../mobile-agent-lifecycle/android")
+
+// app/build.gradle.kts
+dependencies {
+    implementation("dev.mobileagents:mobile-agent-lifecycle:0.1.0")
+}
 ```
 
 ---
@@ -204,4 +245,8 @@ Run the unified validation script from the repository root:
 
 ## License
 
-MIT
+This project is free and open source under the [MIT License](LICENSE). You may use, copy, modify, merge, publish, distribute, sublicense and sell copies of the software, including in commercial apps, as long as the copyright notice and license text are kept. The software is provided "as is", without warranty of any kind.
+
+## Contributing
+
+Issues and pull requests are welcome. Please run `./validate.sh` before opening a pull request so both the Swift and Kotlin test suites pass.
